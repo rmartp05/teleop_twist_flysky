@@ -54,8 +54,58 @@ Para hacer funcionar este proyecto, necesitas el siguiente entorno:
 ## Uso
 
 Para iniciar el sistema completo y conectar con el mando FlySky, ejecuta el archivo de lanzamiento maestro:
-   ```bash
+  ```bash
     ros2 launch teleop_twist_flysky teleop_all.launch.py
 
+```
 
+## Integración en el Husky A200 (Despliegue automático)
 
+Para que el nodo se ejecute automáticamente al encender el robot y el controlador base reconozca la prioridad del mando FlySky sobre la navegación autónoma, es necesario configurar el ecosistema nativo de Clearpath:
+
+### 1. Configuración de prioridades (Twist Mux)
+Se ha añadido el FlySky a la jerarquía de prioridades del Husky creando el archivo `/etc/clearpath/platform/config/twist_mux_custom.yaml` con el siguiente contenido:
+```yaml
+twist_mux:
+  ros__parameters:
+    topics:
+      flysky:
+        topic: 'joy_teleop/cmd_vel_flysky'
+        timeout: 0.5
+        priority: 20
+
+```
+
+### 2. Arranque automático (Systemd)
+
+Se ha creado un servicio para arrancar el entorno de micro-ROS y los nodos de teleoperación al encender el robot. El archivo se ubica en /etc/systemd/system/teleop_twist_flysky.service:
+
+```Ini, TOML
+[Unit]
+Description=Teleop Flysky Bringup
+After=network.target clearpath-platform.service
+Requires=clearpath-platform.service
+
+[Service]
+User=robot
+WorkingDirectory=/home/robot
+Environment="ROS_DOMAIN_ID=0"
+Environment="RMW_IMPLEMENTATION=rmw_fastrtps_cpp"
+ExecStart=/bin/bash -c "source /opt/ros/jazzy/setup.bash && source /home/robot/ros2_ws/install/setup.bash && ros2 launch teleop_twist_flysky teleop_all.launch.py"
+StandardOutput=journal
+StandardError=journal
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+```
+
+Para habilitarlo:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable teleop_twist_flysky.service
+sudo systemctl start teleop_twist_flysky.service
+
+```
