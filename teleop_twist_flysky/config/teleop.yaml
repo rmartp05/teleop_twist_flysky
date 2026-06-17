@@ -1,0 +1,19 @@
+a200_3863:
+  teleop_twist_flysky_node:
+    ros__parameters:
+      publish_stamped_twist: true
+      use_sim_time: false
+      axis_linear:
+        x: 1
+      scale_linear:
+        x: 0.4
+      scale_linear_turbo:
+        x: 1.0
+      axis_angular:
+        yaw: 0
+      scale_angular:
+        yaw: 0.6
+      scale_angular_turbo:
+        yaw: 1.2
+      enable_button: 4
+      enable_turbo_button: 7

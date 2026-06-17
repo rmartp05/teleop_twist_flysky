@@ -1,0 +1,9 @@
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/uninstall.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/teleop_twist_flysky_uninstall.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/test.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/edit_cache.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/rebuild_cache.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/list_install_components.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/install.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/install/local.dir
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/CMakeFiles/install/strip.dir

@@ -1,0 +1,1 @@
+/home/secomuci/Escritorio/ros2_ws/src/teleop_twist_flysky/build/teleop_twist_flysky/ament_cmake_core/teleop_twist_flyskyConfig-version.cmake
