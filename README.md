@@ -2,7 +2,7 @@
 
 Este repositorio contiene los paquetes desarrollados para la teleoperación segura y de baja latencia de un robot móvil Husky A200 utilizando una emisora de radiocontrol FlySky. El sistema se basa en un puente de hardware con un microcontrolador ESP32 y el ecosistema nativo de ROS 2 Jazzy mediante micro-ROS.
 
-Desarrollado como Trabajo de Fin de Grado para el grupo de investigación ULE-SLAM-Group.
+Desarrollado como Trabajo de Fin de Grado para el grupo de investigación Secomuci.
 
 ## Paquetes incluidos
 
